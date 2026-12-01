@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ff9ecb, #ffd9ea);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  width: 88%;
+  max-width: 360px;
+  padding: 35px 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.93);
+  border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+}
+
+.big-heart {
+  font-size: 55px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+h1 {
+  color: #ff4085;
+}
+
+p {
+  color: #555;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+button {
+  border: 0;
+  padding: 13px 27px;
+  border-radius: 30px;
+  background: #ff4f91;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#message {
+  display: none;
+  margin-top: 20px;
+  color: #ff4085;
+  font-weight: bold;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 5s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="big-heart">💗</div>
+
+  <h1>For You</h1>
+
+  <p>
+    I have something to tell you...
+  </p>
+
+  <p>
+    You are really special to me 🥺💗
+  </p>
+
+  <button type="button" id="openButton">
+    Open Me 💌
+  </button>
+
+  <div id="message">
+    Please love me back 💗🥺
+    <br><br>
+    You mean a lot to me. 💕
+  </div>
+
+</div>
+
+<script>
+document.getElementById("openButton").addEventListener("click", function () {
+  document.getElementById("message").style.display = "block";
+});
+
+setInterval(function () {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = ["💗","💕","💖","💓","💞"][
+    Math.floor(Math.random() * 5)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function () {
+    heart.remove();
+  }, 5000);
+
+}, 600);
+</script>
+
+</body>
+</html>
